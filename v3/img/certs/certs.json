@@ -1,0 +1,75 @@
+{
+  "certificates": [
+    {
+      "file": "cert-ourplanet.jpg",
+      "title": "Hackathon — Participant",
+      "issuer": "OurPlanet.Rocks",
+      "date": "Aug 2026",
+      "medallion": "ourplanet.jpg"
+    },
+    {
+      "file": "cert-uniprep-program.jpg",
+      "title": "UniPrep Program",
+      "issuer": "UniPrep Academy",
+      "date": "May 2026",
+      "medallion": "uniprep.jpg"
+    },
+    {
+      "file": "cert-uniprep-fakenews.jpg",
+      "title": "Testing AI Tools That Detect Fake Video News on TikTok and YouTube",
+      "issuer": "UniPrep Academy",
+      "date": "May 2026",
+      "medallion": "uniprep.jpg"
+    },
+    {
+      "file": "cert-nti.jpg",
+      "title": "Machine Learning Summer Training",
+      "issuer": "NTI",
+      "date": "Sep 2026",
+      "medallion": "nti.jpg"
+    },
+    {
+      "file": "cert-codechef.jpg",
+      "title": "Problem Solving in Python",
+      "issuer": "CodeChef",
+      "date": "Apr 2026",
+      "medallion": "codechef.jpg",
+      "credential": "de2793d"
+    },
+    {
+      "file": "cert-vision.jpg",
+      "title": "Global Health Leadership Conference Case Study Competition (Participation)",
+      "issuer": "Harvard College VISION Global Health Society",
+      "date": "Jan 2026",
+      "medallion": null
+    },
+    {
+      "file": "cert-depi.jpg",
+      "title": "DEPI Microsoft ML Engineer",
+      "issuer": "DEPI",
+      "date": "Jul 2026",
+      "medallion": "depi.jpg"
+    },
+    {
+      "file": "cert-cs50.jpg",
+      "title": "CS50x Puzzle Day 2026 (Participation)",
+      "issuer": "Harvard University",
+      "date": "Jan 2026",
+      "medallion": "harvard.jpg"
+    },
+    {
+      "file": "cert-tot.jpg",
+      "title": "Training of Trainers",
+      "issuer": "Oxford Training Academy",
+      "date": "Aug 2026",
+      "medallion": "oxford-training.jpg"
+    },
+    {
+      "file": "cert-pmp.jpg",
+      "title": "Project Management Professional",
+      "issuer": "Oxford Training Academy",
+      "date": "Oct 2026",
+      "medallion": "oxford-training.jpg"
+    }
+  ]
+}
