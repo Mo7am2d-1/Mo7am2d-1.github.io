@@ -351,16 +351,16 @@
   // FIRST 10 as a 3D coverflow; the Certificates chapter's "full shelf"
   // shows entries 11-37. Images are local files only, never hotlinked.
   var CERTS_FALLBACK = [
-    { title: "OurPlanet.Rocks Hackathon – Participant", issuer: "OurPlanet.Rocks", date: "Aug 2026" },
-    { title: "UniPrep Program", issuer: "UniPrep Academy", date: "May 2026" },
-    { title: "Testing AI Tools That Detect Fake Video News on TikTok and YouTube", issuer: "UniPrep Academy", date: "May 2026" },
+    { title: "Applied Data Science Program: Leveraging AI for Effective Decision Making", issuer: "MIT Professional Education", date: "Oct 2026" },
+    { title: "Introduction to Data Science with Python", issuer: "HarvardX", date: "Oct 2026" },
     { title: "Machine Learning – Summer Training Course", issuer: "NTI", date: "Sep 2026" },
-    { title: "Problem Solving in Python", issuer: "CodeChef", date: "Apr 2026", credential: "de2793d" },
-    { title: "Global Health Leadership Conference – Case Study Competition (Participation)", issuer: "Harvard College VISION Global Health Society", date: "Jan 2026" },
     { title: "DEPI Microsoft ML Engineer", issuer: "DEPI", date: "Jul 2026" },
     { title: "CS50x Puzzle Day 2026 – Participation", issuer: "Harvard University", date: "Jan 2026" },
-    { title: "Training of Trainers", issuer: "Oxford Training Academy", date: "Aug 2026" },
-    { title: "Project Management Professional", issuer: "Oxford Training Academy", date: "Oct 2026" }
+    { title: "Global Health Leadership Conference – Case Study Competition (Participation)", issuer: "Harvard College VISION Global Health Society", date: "Jan 2026" },
+    { title: "Problem Solving in Python", issuer: "CodeChef", date: "Apr 2026", credential: "de2793d" },
+    { title: "Data Classification and Summarization Using IBM Granite", issuer: "IBM", date: "Aug 2026", credential: "ALM-COURSE_4058912" },
+    { title: "Artificial Intelligence (AI)", issuer: "NTI", date: "Aug 2026" },
+    { title: "Machine Learning Using Python", issuer: "Simplilearn", date: "Aug 2026", credential: "10672204" }
   ];
   var museumStage = document.getElementById("museumStage");
   var museumTrack = document.getElementById("museumTrack");
@@ -399,6 +399,7 @@
     el.setAttribute("data-index", String(i));
     el.setAttribute("aria-label", cert.title + ", " + cert.issuer + ", " + cert.date + " — tap to enlarge");
     var html = "";
+    if (cert.featured) html += '<span class="tile-featured">★ Headline</span>';
     if (cert.file) html += '<img class="tile-shot" src="img/certs/' + escapeHtml(cert.file) + '" alt="Certificate: ' + escapeHtml(cert.title) + ", " + escapeHtml(cert.issuer) + '" width="160" height="106" loading="lazy">';
     html += '<span class="tile-medal">' + medalHtml(cert) + '<span class="tile-issuer">' + escapeHtml(cert.issuer) + "</span></span>";
     html += "<h3>" + escapeHtml(cert.title) + "</h3>";
@@ -644,7 +645,7 @@
     { id: "home", text: "Welcome to my storybook! I'm Mohamed — I turn data into stories. Come walk with me.", cat: "I'm the hill cat — your guide. I know every corner of this place." },
     { id: "work", text: "Here is my work — real projects, real screenshots. Kashef turns bank PDFs into clean Excel, and the Multi-model Q&A has five specialist AIs.", cat: "Psst — my best project is Kashef. Try the live app!" },
     { id: "museum", text: "Welcome to the museum — every certificate here is real. Drag the wall, tap a frame to see it up close.", cat: "I guard these. No fake certificates past me." },
-    { id: "certificates", text: "Thirty-seven stamps in my passport now — MIT and HarvardX lead the shelf, with NTI, DEPI and CodeChef behind them. And the honesty note matters to me.", cat: "These are the certificates that got Mohamed here." },
+    { id: "certificates", text: "Thirty-seven stamps in my passport now — MIT and HarvardX lead the museum wall, with NTI, DEPI and CodeChef behind them. And the honesty note matters to me.", cat: "These are the certificates that got Mohamed here." },
     { id: "about", text: "This is my story — a notebook, not a résumé. Third-year IT student, team leader, builder.", cat: "Five little pages. The last one is still being written." },
     { id: "contact", text: "Let's talk! A role, a project, or just an idea — I answer every message myself.", cat: "Start with an email — he really does reply." }
   ];
