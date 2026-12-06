@@ -165,7 +165,7 @@
     <div class="bubble" id="bubble-cat" hidden>“This cat lives on the hill. It has never written a line of code — it just watches the models train.”</div>
     <div class="bubble" id="bubble-headphones" hidden>“Lectures in, notes out. That is Lecture AI — my desktop app that turns lectures into Arabic study notes.”</div>
     <div class="bubble" id="bubble-book" hidden>“Every lecture becomes study notes I can actually revise from. Built with Python, faster-whisper and local Ollama models.”</div>
-    <div class="bubble" id="bubble-laptop" hidden>“Click the big laptop below — my work lives inside it. Seven projects, all real, all on GitHub.”</div>
+    <div class="bubble" id="bubble-laptop" hidden>“Click the big laptop below — my work lives inside it. Twenty-three projects, all real, all on GitHub — plus seven MARFALK demos on sample data.”</div>
   </div>
 </header>
 
@@ -180,13 +180,13 @@
     <button class="laptop-lid" id="laptopLid" aria-expanded="false" aria-controls="laptopScreen">
       <span class="lid-screen-mini">💻</span>
       <span class="lid-text">Tap to open the laptop</span>
-      <span class="lid-hint">7 projects inside</span>
+      <span class="lid-hint">23 projects inside</span>
     </button>
     <div class="laptop-base" aria-hidden="true"></div>
     <div class="laptop-screen" id="laptopScreen" hidden>
       <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="screen-title">mohamed@portfolio: ~/work</span></div>
       <p class="screen-line">$ ls ~/work <span class="cursor">▌</span></p>
-      <p class="screen-line dim">Lecture-AI · AI-Decision-Prediction-System · Kashef · multi-model-qa · messy-sales-cleaner · Cereon · marfalk-site / AI Workforce</p>
+      <p class="screen-line dim">Lecture-AI · AI-Decision-Prediction-System · Customer-Intelligence-Decision-Platform · AI-Game-Agent · CS50-AI-Training-Pack · NTI-ML-Course-Notebooks · multi-model-qa · multi-expert-qa · multi-expert-qa-web · bank-statement-to-excel (Kashef) · marfalk-site · AI Workforce · iris · mushroom · telco-churn · california-housing · advertising-sales · mall-segmentation · sms-spam · movie-recommender · airline-forecast · messy-sales-cleaner · Cereon</p>
     </div>
   </div>
 
@@ -195,6 +195,7 @@
     <button class="chip" data-filter="ml">ML</button>
     <button class="chip" data-filter="web">Web apps</button>
     <button class="chip" data-filter="data">Data tools</button>
+    <button class="chip" data-filter="practice">Practice</button>
     <button class="chip" data-filter="demo">Demos</button>
   </div>
 
@@ -291,6 +292,170 @@
       <p class="card-note">Code link: GitHub profile — no public repo for this one yet.</p>
     </article>
 
+    <article class="card" data-cat="ml">
+      <span class="card-emoji" aria-hidden="true">📊</span>
+      <h3>Customer Intelligence Decision Platform</h3>
+      <p>ML customer intelligence platform: churn prediction, analysis and decision support, with a Streamlit dashboard. Team project — my part: data cleaning, model preparation and the web app.</p>
+      <p class="tech">Python · scikit-learn · Streamlit</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/Customer-Intelligence-Decision-Platform" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="ml">
+      <span class="card-emoji" aria-hidden="true">🎮</span>
+      <h3>AI Game Agent</h3>
+      <p>A 2D grid survival game where an AI agent learns to survive using Deep Q-Learning — the agent trains by playing, not by following scripted rules.</p>
+      <p class="tech">Python · Deep Q-Learning</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/AI-Game-Agent" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="ml">
+      <span class="card-emoji" aria-hidden="true">🧠</span>
+      <h3>CS50 AI Training Pack</h3>
+      <p>Ten small practice projects covering search, machine learning, reinforcement learning and natural language processing — CS50 AI topics, built from scratch.</p>
+      <p class="tech">Python · search · ML · RL · NLP</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/Repository-name-CS50-AI-Training-Pack" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="practice">
+      <span class="course-tag">COURSEWORK · learning material, not a finished project</span>
+      <span class="card-emoji" aria-hidden="true">📓</span>
+      <h3>NTI ML Course Notebooks</h3>
+      <p>Notebooks and exercises from the NTI Machine Learning training (120 hours, Aug–Sep 2026) — coursework and learning material, not a finished project.</p>
+      <p class="tech">Python · Jupyter notebooks · NTI</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/NTI-ML-Course-Notebooks" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="web">
+      <span class="card-emoji" aria-hidden="true">🔎</span>
+      <h3>Multi-expert Q&amp;A</h3>
+      <p>Router + five keyless specialists + aggregator: Arabic and English question answering with sources shown for every answer. 84% on a 50-question English set (42/50, as the repo reports it) — and it refuses instead of guessing when nothing can be grounded.</p>
+      <p class="tech">Python (standard library only) · Wikipedia · World Bank · PubMed</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/multi-expert-qa" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="web">
+      <span class="card-emoji" aria-hidden="true">🌐</span>
+      <h3>Multi-expert Q&amp;A — browser edition</h3>
+      <p>The browser companion to Multi-expert Q&amp;A: the same router + five specialists + aggregator, running entirely in the browser — no install, no API key, no backend, no build step. Arabic-first, RTL, with a language toggle.</p>
+      <p class="tech">HTML · CSS · JavaScript · public APIs</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/multi-expert-qa-web" target="_blank" rel="noopener">Code ↗</a>
+        <a href="https://mo7am2d-1.github.io/multi-expert-qa-web/" target="_blank" rel="noopener">Live app ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="web">
+      <span class="card-emoji" aria-hidden="true">🏪</span>
+      <h3>MARFALK studio site</h3>
+      <p>The MARFALK studio website. Its work grid shows 10 sample demos — support assistant, coffee ordering, packaging site, delivery quotes, data-cleaning studio, tasks API, restaurant ordering, AI Workforce, Kashef and multi-expert Q&amp;A. Sample data, not client work.</p>
+      <p class="tech">HTML · CSS · JavaScript · bilingual AR/EN</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/marfalk-site" target="_blank" rel="noopener">Code ↗</a>
+        <a href="https://mo7am2d-1.github.io/marfalk-site/" target="_blank" rel="noopener">Live site ↗</a>
+      </div>
+    </article>
+
+    <!-- ML practice projects: compact one-line cards, documented results only -->
+    <article class="card practice-card" data-cat="practice">
+      <span class="practice-tag">PRACTICE · learning exercise</span>
+      <h3>Telco Churn Prediction</h3>
+      <p>IBM Telco dataset (7,043 customers); cleaning, encoding and three models compared — best ROC AUC 0.838. Streamlit app for single-customer predictions.</p>
+      <p class="tech">Python · scikit-learn · Streamlit</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/telco-churn-prediction" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card practice-card" data-cat="practice">
+      <span class="practice-tag">PRACTICE · learning exercise</span>
+      <h3>California Housing Prices</h3>
+      <p>Regression model — R² 0.805. Learning exercise.</p>
+      <p class="tech">Python · scikit-learn</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/california-housing-prices" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card practice-card" data-cat="practice">
+      <span class="practice-tag">PRACTICE · learning exercise</span>
+      <h3>SMS Spam Detector</h3>
+      <p>Text classification — accuracy ~0.98. Learning exercise.</p>
+      <p class="tech">Python · scikit-learn · NLP</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/sms-spam-detector" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card practice-card" data-cat="practice">
+      <span class="practice-tag">PRACTICE · learning exercise</span>
+      <h3>Mushroom Edibility Classification</h3>
+      <p>UCI dataset (8,124 records) — classification. Learning exercise.</p>
+      <p class="tech">Python · scikit-learn</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/mushroom-classification" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card practice-card" data-cat="practice">
+      <span class="practice-tag">PRACTICE · learning exercise</span>
+      <h3>Iris Flower Classification</h3>
+      <p>Multi-class classification on the classic Iris dataset. Learning exercise.</p>
+      <p class="tech">Python · scikit-learn</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/iris-flower-classification" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card practice-card" data-cat="practice">
+      <span class="practice-tag">PRACTICE · learning exercise</span>
+      <h3>Mall Customer Segmentation</h3>
+      <p>K-Means clustering of mall customers. Learning exercise.</p>
+      <p class="tech">Python · scikit-learn · clustering</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/mall-customer-segmentation" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card practice-card" data-cat="practice">
+      <span class="practice-tag">PRACTICE · learning exercise</span>
+      <h3>Movie Recommender</h3>
+      <p>Recommendation system on MovieLens 100k. Learning exercise.</p>
+      <p class="tech">Python · scikit-learn</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/movie-recommender" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card practice-card" data-cat="practice">
+      <span class="practice-tag">PRACTICE · learning exercise</span>
+      <h3>Advertising Sales Prediction</h3>
+      <p>Regression model predicting sales from advertising data. Learning exercise.</p>
+      <p class="tech">Python · scikit-learn</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/advertising-sales-prediction" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card practice-card" data-cat="practice">
+      <span class="practice-tag">PRACTICE · learning exercise</span>
+      <h3>Airline Passengers Forecast</h3>
+      <p>Time-series forecasting of airline passenger numbers. Learning exercise.</p>
+      <p class="tech">Python · time series</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/airline-passengers-forecast" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
     <!-- MARFALK demos -->
     <article class="card demo-card" data-cat="demo">
       <span class="demo-tag">DEMO · invented data, not client work</span>
@@ -356,15 +521,7 @@
     </article>
   </div>
 
-  <h3 class="more-title reveal">And more from the shelf</h3>
-  <ul class="more-list">
-    <li><a href="https://github.com/Mo7am2d-1/AI-Game-Agent" target="_blank" rel="noopener">AI Game Agent</a> — 2D grid survival game, Deep Q-Learning</li>
-    <li><a href="https://github.com/Mo7am2d-1/Customer-Intelligence-Decision-Platform" target="_blank" rel="noopener">Customer Intelligence Decision Platform</a> — team project, churn prediction + Streamlit dashboard (my part: data cleaning, model preparation, web app)</li>
-    <li><a href="https://github.com/Mo7am2d-1/Repository-name-CS50-AI-Training-Pack" target="_blank" rel="noopener">CS50 AI Training Pack</a> — 10 original AI training projects</li>
-    <li><a href="https://github.com/Mo7am2d-1/telco-churn-prediction" target="_blank" rel="noopener">Telco Customer Churn Prediction</a> — 7,043 customers, best ROC AUC 0.838</li>
-    <li><a href="https://github.com/Mo7am2d-1/NTI-ML-Course-Notebooks" target="_blank" rel="noopener">NTI ML Course Notebooks</a></li>
-    <li><a href="https://github.com/Mo7am2d-1/iris-flower-classification" target="_blank" rel="noopener">Iris</a> · <a href="https://github.com/Mo7am2d-1/mall-customer-segmentation" target="_blank" rel="noopener">Mall Segmentation</a> · <a href="https://github.com/Mo7am2d-1/california-housing-prices" target="_blank" rel="noopener">California Housing (R² 0.805)</a> · <a href="https://github.com/Mo7am2d-1/sms-spam-detector" target="_blank" rel="noopener">SMS Spam (~0.98 accuracy)</a> · <a href="https://github.com/Mo7am2d-1/movie-recommender" target="_blank" rel="noopener">Movie Recommender</a> · <a href="https://github.com/Mo7am2d-1/airline-passengers-forecast" target="_blank" rel="noopener">Airline Forecast</a></li>
-  </ul>
+  <p class="coming-soon reveal">🔜 <strong>Coming soon — E-invoice Validator:</strong> a tool for small accounting offices that validates invoice files <em>before</em> upload to the Egyptian tax portal — tax ID, item code, tax calculation, dates, duplicates — and returns an Arabic report plus a clean file. Built and tested (13 clean / 9 rejected out of 22 sample invoices). No public repo or demo yet.</p>
 </section>
 
 <!-- ============ THE MUSEUM ============ -->
@@ -387,13 +544,13 @@
 <section class="certificates" id="certificates">
   <p class="chapter-label">Chapter Four · Certificates &amp; training</p>
   <h2>Stamps in the passport.</h2>
-  <p class="section-intro">Ten certificates from my LinkedIn profile — every issuer and date exactly as issued. Plus the extra training that did not come with a certificate.</p>
+  <p class="section-intro">Thirty-seven certificates from my LinkedIn profile — every issuer and date exactly as issued. The ten featured ones are cards below; the full shelf holds the other twenty-seven, led by MIT and HarvardX.</p>
 
   <div class="cert-grid reveal">
     <article class="cert-card">
       <span class="cert-seal" aria-hidden="true">🌍</span>
-      <h3>OurPlanet.Rocks Hackathon</h3>
-      <p class="cert-issuer">Participant</p>
+      <h3>OurPlanet.Rocks Hackathon – Participant</h3>
+      <p class="cert-issuer">OurPlanet.Rocks</p>
       <p class="cert-date">Aug 2026</p>
     </article>
     <article class="cert-card">
@@ -410,7 +567,7 @@
     </article>
     <article class="cert-card">
       <span class="cert-seal" aria-hidden="true">🤖</span>
-      <h3>Machine Learning Summer Training</h3>
+      <h3>Machine Learning – Summer Training Course</h3>
       <p class="cert-issuer">NTI</p>
       <p class="cert-date">Sep 2026</p>
     </article>
@@ -423,7 +580,7 @@
     </article>
     <article class="cert-card">
       <span class="cert-seal" aria-hidden="true">🏥</span>
-      <h3>Global Health Leadership Conference Case Study Competition (Participation)</h3>
+      <h3>Global Health Leadership Conference – Case Study Competition (Participation)</h3>
       <p class="cert-issuer">Harvard College VISION Global Health Society</p>
       <p class="cert-date">Jan 2026</p>
     </article>
@@ -435,7 +592,7 @@
     </article>
     <article class="cert-card">
       <span class="cert-seal" aria-hidden="true">🧩</span>
-      <h3>CS50x Puzzle Day 2026 (Participation)</h3>
+      <h3>CS50x Puzzle Day 2026 – Participation</h3>
       <p class="cert-issuer">Harvard University</p>
       <p class="cert-date">Jan 2026</p>
     </article>
@@ -453,15 +610,10 @@
     </article>
   </div>
 
-  <div class="more-training reveal">
-    <h3>More training</h3>
-    <ul>
-      <li>NTI AI — 80 hours <span>(Jul–Aug 2026)</span></li>
-      <li>IBM Granite</li>
-      <li>Simplilearn — Machine Learning</li>
-      <li>HP LIFE — Strategic Planning</li>
-      <li>Forasah — AI Marketing Mastery</li>
-    </ul>
+  <div class="shelf reveal" id="shelf">
+    <h3>The full shelf — all 37</h3>
+    <p class="shelf-note">The other twenty-seven certificates, led by MIT and HarvardX. Tap any tile to zoom it — the sharper ones (downloaded at ~491px) open larger. Four entries have no certificate image on LinkedIn, so they show as text tiles; two have no date anywhere, so they show without one.</p>
+    <div class="cert-grid" id="shelfGrid"><!-- tiles built by app.js from img/certs/certs.json (entries 11–37) --></div>
   </div>
 
   <p class="honesty-box reveal"><strong>Honest note — read this first:</strong> Oxford Training Academy is a training provider, <strong>not</strong> Oxford University. The Harvard items are participation certificates, not courses or degrees. The Oxford “Project Management Professional” is <strong>not</strong> the PMI PMP.</p>
@@ -532,7 +684,7 @@
 
   <div class="certs-pointer reveal">
     <h3>Certificates &amp; training</h3>
-    <p>All ten certificates have their own chapter now — <a href="#certificates">see Chapter Four: Certificates &amp; training ↑</a>, with every issuer and date exactly as issued.</p>
+    <p>All thirty-seven certificates have their own chapter now — <a href="#certificates">see Chapter Four: Certificates &amp; training ↑</a>, with every issuer and date exactly as issued.</p>
   </div>
 </section>
 

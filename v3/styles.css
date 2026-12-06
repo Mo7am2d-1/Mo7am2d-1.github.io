@@ -265,11 +265,21 @@ img, svg { max-width: 100%; }
   font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.65rem; width: max-content; max-width: 100%;
 }
 .demo-card { border-style: dashed; }
-
-.more-title { margin-top: 2.6rem; color: var(--green-dark); font-size: 1.4rem; }
-.more-list { max-width: 760px; margin: 0.8rem auto 0; text-align: left; list-style: none; }
-.more-list li { padding: 0.45rem 0; border-bottom: 2px dashed var(--card-border); }
-.more-list a { font-weight: 800; text-decoration: none; }
+.practice-card { padding: 1rem 1.2rem; }
+.practice-card h3 { font-size: 1.15rem; }
+.practice-tag {
+  display: inline-block; background: #e8f5d8; color: #2f6b3a; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.65rem; width: max-content; max-width: 100%;
+}
+.course-tag {
+  display: inline-block; background: #dbeafe; color: #1e40af; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.65rem; width: max-content; max-width: 100%;
+}
+.coming-soon {
+  max-width: 860px; margin: 2.2rem auto 0; text-align: left;
+  background: var(--paper); border: 3px dashed var(--card-border); border-radius: 16px;
+  padding: 1rem 1.25rem; font-size: 0.98rem; color: var(--ink-soft); box-shadow: var(--shadow);
+}
 
 /* ---------- About / flipbook ---------- */
 .about { background: linear-gradient(180deg, var(--cream), #e8f3e2); padding: 3.5rem 1.2rem; text-align: center; }
@@ -465,14 +475,31 @@ footer { background: #22333b; color: #cfe3d4; text-align: center; padding: 1.4re
   padding: 0.15rem 0.75rem; font-size: 0.85rem; font-weight: 800;
 }
 .cert-cred { font-size: 0.86rem; color: var(--ink-soft); font-family: ui-monospace, Consolas, monospace; margin-top: 0.35rem; }
-.more-training { max-width: 1080px; margin: 2rem auto 0; text-align: left; }
-.more-training h3 { color: var(--green-dark); font-size: 1.35rem; margin-bottom: 0.6rem; }
-.more-training ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.more-training li {
-  background: #fff; border: 2px solid var(--card-border); border-radius: 999px;
-  padding: 0.4rem 1rem; font-weight: 800; font-size: 0.95rem; color: var(--ink);
+/* ---------- The full shelf (certificates 11-37) ---------- */
+.shelf { max-width: 1080px; margin: 2.4rem auto 0; text-align: left; }
+.shelf > h3 { color: var(--green-dark); font-size: 1.5rem; margin-bottom: 0.4rem; text-align: center; }
+.shelf-note { color: var(--ink-soft); font-size: 0.98rem; text-align: center; margin-bottom: 1.2rem; }
+.shelf-tile { cursor: pointer; }
+.shelf-tile:hover, .shelf-tile:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.shelf-shot {
+  display: block; width: 200px; max-width: 100%; height: auto;
+  border: 2px solid var(--card-border); border-radius: 10px; background: #fff;
 }
-.more-training li span { font-weight: 600; color: var(--ink-soft); }
+.shelf-shot-missing {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.4rem; min-height: 120px; font-size: 2rem; color: var(--ink-soft);
+}
+.shelf-missing-note { font-size: 0.8rem; font-weight: 700; font-style: italic; }
+.shelf-text { display: flex; flex-direction: column; gap: 0.25rem; }
+.shelf-text h3 { font-size: 1.18rem; }
+.shelf-tag {
+  display: inline-block; width: max-content; background: var(--sun); color: #4d3d00;
+  border-radius: 999px; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.65rem;
+}
+.shelf-tile.featured { grid-column: span 2; flex-direction: row; align-items: flex-start; gap: 1rem; }
+.shelf-tile.featured .shelf-shot { flex: none; }
+.shelf-tile.featured .shelf-text { flex: 1; }
+.shelf-tile.featured .shelf-text h3 { font-size: 1.3rem; }
 .honesty-box {
   max-width: 860px; margin: 2rem auto 0; text-align: left;
   background: #fff3c4; border: 3px solid #d9a400; border-radius: 16px;
@@ -607,7 +634,6 @@ body[data-time="night"] .card-shot figcaption { background: #0d1430; color: var(
 body[data-time="night"] .chip { background: #18224d; color: #eef2f7; }
 body[data-time="night"] .chip.active { background: #8fce9b; color: #0d1430; }
 body[data-time="night"] .cert-date { background: #2f6b3a; }
-body[data-time="night"] .more-training li { background: #18224d; color: var(--ink); }
 body[data-time="night"] .certs-pointer { background: #18224d; }
 body[data-time="night"] .btn-ghost { background: #18224d; color: #8fce9b; border-color: #8fce9b; }
 body[data-time="night"] .closing { background: linear-gradient(180deg, #101a3d, #1d2c5e 55%, #2a3d75); }
@@ -719,6 +745,8 @@ body[data-time="night"] .tour-controls button { background: #18224d; color: #eef
   font-size: 1rem; font-weight: 800; cursor: pointer;
 }
 .lightbox-body .lightbox-shot { width: min(220px, 88%); height: auto; border: 2px solid var(--card-border); border-radius: 10px; background: #fff; }
+.lightbox-body .lightbox-shot.hi-res { width: min(480px, 94%); }
+.lightbox-card.wide { max-width: 640px; }
 .lightbox-body h3 { font-size: 1.25rem; color: var(--ink); line-height: 1.3; }
 .lightbox-body .tile-issuer { text-align: center; font-size: 0.98rem; }
 .lightbox-note { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; }
@@ -791,6 +819,7 @@ body[data-time="night"] .tour-controls button { background: #18224d; color: #eef
   .tune-fallback { text-align: center; }
   .museum-stage { height: 440px; }
   .museum-tile { width: 216px; margin-left: -108px; }
+  .shelf-tile.featured { grid-column: span 1; flex-direction: column; }
   .museum-arrow { width: 42px; height: 42px; font-size: 1.5rem; }
   .companion { left: 10px; bottom: 10px; max-width: calc(100vw - 20px); }
   .companion-cat { width: 56px; }

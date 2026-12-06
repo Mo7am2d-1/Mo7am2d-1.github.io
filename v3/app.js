@@ -341,20 +341,24 @@
     });
   }
 
-  /* ---------- v3: The Museum (3D certificate gallery) ---------- */
-  // certs.json is the single source of truth: { certificates: [...] } or a
-  // plain array. Each entry: file (certificate image, ~160px — display at
-  // ~160-200px, never upscale 3-4x), medallion (issuer logo or null),
-  // title, issuer, date, credential where applicable.
+  /* ---------- v3: The Museum (3D certificate gallery) + the full shelf ---------- */
+  // certs.json is the single source of truth for ALL 37 certificates:
+  // { certificates: [...] }. Each entry: file (certificate image or
+  // absent when LinkedIn has none), medallion (issuer logo or null),
+  // title, issuer, date (absent when no date exists anywhere),
+  // credential where applicable, hi_res for the ~491px images, featured
+  // for the two headline entries (MIT, HarvardX). The Museum shows the
+  // FIRST 10 as a 3D coverflow; the Certificates chapter's "full shelf"
+  // shows entries 11-37. Images are local files only, never hotlinked.
   var CERTS_FALLBACK = [
-    { title: "Hackathon — Participant", issuer: "OurPlanet.Rocks", date: "Aug 2026" },
+    { title: "OurPlanet.Rocks Hackathon – Participant", issuer: "OurPlanet.Rocks", date: "Aug 2026" },
     { title: "UniPrep Program", issuer: "UniPrep Academy", date: "May 2026" },
     { title: "Testing AI Tools That Detect Fake Video News on TikTok and YouTube", issuer: "UniPrep Academy", date: "May 2026" },
-    { title: "Machine Learning Summer Training", issuer: "NTI", date: "Sep 2026" },
+    { title: "Machine Learning – Summer Training Course", issuer: "NTI", date: "Sep 2026" },
     { title: "Problem Solving in Python", issuer: "CodeChef", date: "Apr 2026", credential: "de2793d" },
-    { title: "Global Health Leadership Conference Case Study Competition (Participation)", issuer: "Harvard College VISION Global Health Society", date: "Jan 2026" },
+    { title: "Global Health Leadership Conference – Case Study Competition (Participation)", issuer: "Harvard College VISION Global Health Society", date: "Jan 2026" },
     { title: "DEPI Microsoft ML Engineer", issuer: "DEPI", date: "Jul 2026" },
-    { title: "CS50x Puzzle Day 2026 (Participation)", issuer: "Harvard University", date: "Jan 2026" },
+    { title: "CS50x Puzzle Day 2026 – Participation", issuer: "Harvard University", date: "Jan 2026" },
     { title: "Training of Trainers", issuer: "Oxford Training Academy", date: "Aug 2026" },
     { title: "Project Management Professional", issuer: "Oxford Training Academy", date: "Oct 2026" }
   ];
@@ -369,6 +373,16 @@
 
   function escapeHtml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  // Credential line: a plain ID stays text; a URL (e.g. the Credly badge
+  // for Web Development Fundamentals) becomes a "Verify" link.
+  function credHtml(cert, tag, cls) {
+    if (!cert.credential) return "";
+    var open = "<" + tag + (cls ? ' class="' + cls + '"' : "") + ">Credential: ";
+    if (/^https?:\/\//.test(cert.credential)) {
+      return open + '<a href="' + escapeHtml(cert.credential) + '" target="_blank" rel="noopener">Verify on Credly ↗</a></' + tag + ">";
+    }
+    return open + escapeHtml(cert.credential) + "</" + tag + ">";
   }
   function medalHtml(cert) {
     if (cert.medallion) return '<img src="img/certs/' + escapeHtml(cert.medallion) + '" alt="" width="40" height="40" loading="lazy">';
@@ -429,6 +443,68 @@
     museumIndex = 0;
     layoutMuseum();
   }
+
+  /* ---------- v3: The full shelf (certificates 11-37) ---------- */
+  // Image tiles where a certificate image exists (160px ones shown at
+  // ~200px, ~491px ones downscaled to the same 200px so they stay sharp);
+  // clean logo/text tiles for the four entries with no image on LinkedIn.
+  // MIT and HarvardX are the two featured tiles: wider, image left and
+  // text right. No date is shown at all when none exists anywhere.
+  var shelfGrid = document.getElementById("shelfGrid");
+  var shelfCerts = [];
+  function shelfTile(cert, i) {
+    var el = document.createElement("article");
+    el.className = "cert-card shelf-tile" + (cert.featured ? " featured" : "");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.setAttribute("data-index", String(i));
+    el.setAttribute("aria-label", cert.title + ", " + cert.issuer + (cert.date ? ", " + cert.date : "") + " — tap to enlarge");
+    var html = "";
+    if (cert.file) {
+      html += '<img class="shelf-shot" src="img/certs/' + escapeHtml(cert.file) + '" alt="Certificate: ' + escapeHtml(cert.title) + ", " + escapeHtml(cert.issuer) + '" loading="lazy">';
+    } else {
+      html += '<span class="shelf-shot shelf-shot-missing" aria-hidden="true">📄<span class="shelf-missing-note">No certificate image on LinkedIn</span></span>';
+    }
+    html += '<div class="shelf-text">';
+    if (cert.featured) html += '<span class="shelf-tag">★ Headline</span>';
+    html += '<span class="tile-medal">' + medalHtml(cert) + '<span class="tile-issuer">' + escapeHtml(cert.issuer) + "</span></span>";
+    html += "<h3>" + escapeHtml(cert.title) + "</h3>";
+    if (cert.date) html += '<p class="cert-date">' + escapeHtml(cert.date) + "</p>";
+    html += credHtml(cert, "p", "cert-cred");
+    html += "</div>";
+    el.innerHTML = html;
+    var shot = el.querySelector(".shelf-shot");
+    if (shot && shot.tagName === "IMG") {
+      shot.addEventListener("error", function () {
+        shot.outerHTML = '<span class="shelf-shot shelf-shot-missing" aria-hidden="true">🖼️</span>';
+      });
+    }
+    return el;
+  }
+  function buildShelf(list) {
+    shelfCerts = list;
+    if (!shelfGrid) return;
+    shelfGrid.innerHTML = "";
+    list.forEach(function (cert, i) { shelfGrid.appendChild(shelfTile(cert, i)); });
+  }
+  function shelfShowFallback() {
+    if (!shelfGrid) return;
+    shelfGrid.innerHTML = '<p class="shelf-note">The full shelf could not load its data file — the ten featured certificates above are still here.</p>';
+  }
+  if (shelfGrid) {
+    shelfGrid.addEventListener("click", function (e) {
+      var tile = e.target.closest(".shelf-tile");
+      if (!tile) return;
+      openLightbox(shelfCerts, parseInt(tile.getAttribute("data-index"), 10));
+    });
+    shelfGrid.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var tile = e.target.closest(".shelf-tile");
+      if (!tile) return;
+      e.preventDefault();
+      openLightbox(shelfCerts, parseInt(tile.getAttribute("data-index"), 10));
+    });
+  }
   function museumShowFallback() {
     if (museumStage) museumStage.hidden = true;
     if (!museumFallback) return;
@@ -447,8 +523,9 @@
   }).then(function (data) {
     var list = Array.isArray(data) ? data : (data.certificates || []);
     if (!list.length) throw new Error("empty certs.json");
-    buildMuseum(list);
-  }).catch(function () { museumShowFallback(); });
+    buildMuseum(list.slice(0, 10));
+    buildShelf(list.slice(10));
+  }).catch(function () { museumShowFallback(); shelfShowFallback(); });
 
   // Drag (pointer events), arrows, keyboard, click-to-zoom / click-to-focus.
   var dragX = null, dragged = false;
@@ -478,42 +555,49 @@
     museumStage.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") { museumGo(museumIndex - 1); e.preventDefault(); }
       if (e.key === "ArrowRight") { museumGo(museumIndex + 1); e.preventDefault(); }
-      if (e.key === "Enter" && document.activeElement && document.activeElement.classList.contains("museum-tile")) { openLightbox(museumIndex); }
+      if (e.key === "Enter" && document.activeElement && document.activeElement.classList.contains("museum-tile")) { openLightbox(museumCerts, museumIndex); }
     });
     museumTrack.addEventListener("click", function (e) {
       var tile = e.target.closest(".museum-tile");
       if (!tile || dragged) return;
       var i = parseInt(tile.getAttribute("data-index"), 10);
-      if (i === museumIndex) openLightbox(i); else museumGo(i);
+      if (i === museumIndex) openLightbox(museumCerts, i); else museumGo(i);
     });
   }
   if (museumPrev) museumPrev.addEventListener("click", function () { museumGo(museumIndex - 1); });
   if (museumNext) museumNext.addEventListener("click", function () { museumGo(museumIndex + 1); });
 
-  // Lightbox: zoom the certificate at near-native size.
+  // Lightbox: zoom the certificate at near-native size. Shared by the
+  // Museum and the full shelf — openLightbox takes the wall's list, and
+  // Prev/Next walk within that wall. Hi-res (~491px) certificates get a
+  // wider card and a larger image; the 160px thumbnails stay small.
   var lightbox = document.getElementById("lightbox");
   var lightboxBody = document.getElementById("lightboxBody");
   var lightboxCounter = document.getElementById("lightboxCounter");
+  var lightboxList = [];
   var lightboxIndex = 0;
-  function openLightbox(i) {
-    if (!museumCerts.length) return;
-    lightboxIndex = Math.max(0, Math.min(museumCerts.length - 1, i));
+  function openLightbox(list, i) {
+    if (!list || !list.length) return;
+    lightboxList = list;
+    lightboxIndex = Math.max(0, Math.min(list.length - 1, i));
     renderLightbox();
     if (lightbox) lightbox.hidden = false;
     document.body.style.overflow = "hidden";
   }
   function renderLightbox() {
-    var c = museumCerts[lightboxIndex];
+    var c = lightboxList[lightboxIndex];
     if (!c || !lightboxBody) return;
     var html = "";
-    if (c.file) html += '<img class="lightbox-shot" src="img/certs/' + escapeHtml(c.file) + '" alt="Certificate: ' + escapeHtml(c.title) + ", " + escapeHtml(c.issuer) + '">';
+    if (c.file) html += '<img class="lightbox-shot' + (c.hi_res ? " hi-res" : "") + '" src="img/certs/' + escapeHtml(c.file) + '" alt="Certificate: ' + escapeHtml(c.title) + ", " + escapeHtml(c.issuer) + '">';
     html += '<span class="tile-medal">' + medalHtml(c) + '<span class="tile-issuer">' + escapeHtml(c.issuer) + "</span></span>";
     html += "<h3>" + escapeHtml(c.title) + "</h3>";
-    html += '<span class="tile-date">' + escapeHtml(c.date) + "</span>";
-    if (c.credential) html += '<span class="tile-cred">Credential: ' + escapeHtml(c.credential) + "</span>";
-    html += '<p class="lightbox-note">Shown at near-native size — LinkedIn serves these as small thumbnails, so the text above carries the detail.</p>';
+    if (c.date) html += '<span class="tile-date">' + escapeHtml(c.date) + "</span>";
+    html += credHtml(c, "span", "tile-cred");
+    html += '<p class="lightbox-note">' + (c.hi_res ? "Shown at near-native size — downloaded at ~491px from LinkedIn, so it stays sharp." : "Shown at near-native size — LinkedIn serves these as small thumbnails, so the text above carries the detail.") + "</p>";
     lightboxBody.innerHTML = html;
-    if (lightboxCounter) lightboxCounter.textContent = (lightboxIndex + 1) + " of " + museumCerts.length;
+    if (lightboxCounter) lightboxCounter.textContent = (lightboxIndex + 1) + " of " + lightboxList.length;
+    var card = lightbox ? lightbox.querySelector(".lightbox-card") : null;
+    if (card) card.classList.toggle("wide", !!c.hi_res);
   }
   function closeLightbox() {
     if (lightbox) lightbox.hidden = true;
@@ -523,14 +607,14 @@
   var lbPrev = document.getElementById("lightboxPrev");
   var lbNext = document.getElementById("lightboxNext");
   if (lbClose) lbClose.addEventListener("click", closeLightbox);
-  if (lbPrev) lbPrev.addEventListener("click", function () { lightboxIndex = (lightboxIndex - 1 + museumCerts.length) % museumCerts.length; renderLightbox(); });
-  if (lbNext) lbNext.addEventListener("click", function () { lightboxIndex = (lightboxIndex + 1) % museumCerts.length; renderLightbox(); });
+  if (lbPrev) lbPrev.addEventListener("click", function () { lightboxIndex = (lightboxIndex - 1 + lightboxList.length) % lightboxList.length; renderLightbox(); });
+  if (lbNext) lbNext.addEventListener("click", function () { lightboxIndex = (lightboxIndex + 1) % lightboxList.length; renderLightbox(); });
   if (lightbox) lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { closeLightbox(); if (tourActive) endTour(); }
     if (lightbox && !lightbox.hidden) {
-      if (e.key === "ArrowLeft") { lightboxIndex = (lightboxIndex - 1 + museumCerts.length) % museumCerts.length; renderLightbox(); }
-      if (e.key === "ArrowRight") { lightboxIndex = (lightboxIndex + 1) % museumCerts.length; renderLightbox(); }
+      if (e.key === "ArrowLeft") { lightboxIndex = (lightboxIndex - 1 + lightboxList.length) % lightboxList.length; renderLightbox(); }
+      if (e.key === "ArrowRight") { lightboxIndex = (lightboxIndex + 1) % lightboxList.length; renderLightbox(); }
     }
   });
 
@@ -560,7 +644,7 @@
     { id: "home", text: "Welcome to my storybook! I'm Mohamed — I turn data into stories. Come walk with me.", cat: "I'm the hill cat — your guide. I know every corner of this place." },
     { id: "work", text: "Here is my work — real projects, real screenshots. Kashef turns bank PDFs into clean Excel, and the Multi-model Q&A has five specialist AIs.", cat: "Psst — my best project is Kashef. Try the live app!" },
     { id: "museum", text: "Welcome to the museum — every certificate here is real. Drag the wall, tap a frame to see it up close.", cat: "I guard these. No fake certificates past me." },
-    { id: "certificates", text: "Ten stamps in my passport — NTI, DEPI, Harvard, CodeChef. And the honesty note matters to me.", cat: "These are the certificates that got Mohamed here." },
+    { id: "certificates", text: "Thirty-seven stamps in my passport now — MIT and HarvardX lead the shelf, with NTI, DEPI and CodeChef behind them. And the honesty note matters to me.", cat: "These are the certificates that got Mohamed here." },
     { id: "about", text: "This is my story — a notebook, not a résumé. Third-year IT student, team leader, builder.", cat: "Five little pages. The last one is still being written." },
     { id: "contact", text: "Let's talk! A role, a project, or just an idea — I answer every message myself.", cat: "Start with an email — he really does reply." }
   ];

@@ -1,75 +1,298 @@
 {
   "certificates": [
     {
-      "file": "cert-ourplanet.jpg",
-      "title": "Hackathon — Participant",
+      "title": "OurPlanet.Rocks Hackathon – Participant",
       "issuer": "OurPlanet.Rocks",
       "date": "Aug 2026",
+      "file": "cert-ourplanet.jpg",
       "medallion": "ourplanet.jpg"
     },
     {
-      "file": "cert-uniprep-program.jpg",
       "title": "UniPrep Program",
       "issuer": "UniPrep Academy",
       "date": "May 2026",
+      "file": "cert-uniprep-program.jpg",
       "medallion": "uniprep.jpg"
     },
     {
-      "file": "cert-uniprep-fakenews.jpg",
       "title": "Testing AI Tools That Detect Fake Video News on TikTok and YouTube",
       "issuer": "UniPrep Academy",
       "date": "May 2026",
+      "file": "cert-uniprep-fakenews.jpg",
       "medallion": "uniprep.jpg"
     },
     {
-      "file": "cert-nti.jpg",
-      "title": "Machine Learning Summer Training",
+      "title": "Machine Learning – Summer Training Course",
       "issuer": "NTI",
       "date": "Sep 2026",
+      "file": "cert-nti.jpg",
       "medallion": "nti.jpg"
     },
     {
-      "file": "cert-codechef.jpg",
       "title": "Problem Solving in Python",
       "issuer": "CodeChef",
       "date": "Apr 2026",
+      "file": "cert-codechef.jpg",
       "medallion": "codechef.jpg",
       "credential": "de2793d"
     },
     {
-      "file": "cert-vision.jpg",
-      "title": "Global Health Leadership Conference Case Study Competition (Participation)",
+      "title": "Global Health Leadership Conference – Case Study Competition (Participation)",
       "issuer": "Harvard College VISION Global Health Society",
       "date": "Jan 2026",
+      "file": "cert-vision.jpg",
       "medallion": null
     },
     {
-      "file": "cert-depi.jpg",
       "title": "DEPI Microsoft ML Engineer",
       "issuer": "DEPI",
       "date": "Jul 2026",
+      "file": "cert-depi.jpg",
       "medallion": "depi.jpg"
     },
     {
-      "file": "cert-cs50.jpg",
-      "title": "CS50x Puzzle Day 2026 (Participation)",
+      "title": "CS50x Puzzle Day 2026 – Participation",
       "issuer": "Harvard University",
       "date": "Jan 2026",
+      "file": "cert-cs50.jpg",
       "medallion": "harvard.jpg"
     },
     {
-      "file": "cert-tot.jpg",
       "title": "Training of Trainers",
       "issuer": "Oxford Training Academy",
       "date": "Aug 2026",
+      "file": "cert-tot.jpg",
       "medallion": "oxford-training.jpg"
     },
     {
-      "file": "cert-pmp.jpg",
       "title": "Project Management Professional",
       "issuer": "Oxford Training Academy",
       "date": "Oct 2026",
+      "file": "cert-pmp.jpg",
       "medallion": "oxford-training.jpg"
+    },
+    {
+      "title": "Introduction to Artificial Intelligence",
+      "issuer": "Simplilearn",
+      "medallion": null
+    },
+    {
+      "title": "Machine Learning using Python",
+      "issuer": "Simplilearn",
+      "medallion": null
+    },
+    {
+      "title": "Artificial Intelligence (AI) Training Program - 80 hours",
+      "issuer": "NTI",
+      "date": "Jul–Aug 2026",
+      "medallion": "nti.jpg"
+    },
+    {
+      "title": "Overview of AI",
+      "issuer": "Huawei ICT Academy",
+      "date": "Sep 2026",
+      "medallion": null
+    },
+    {
+      "title": "Applied Data Science Program: Leveraging AI for Effective Decision Making",
+      "issuer": "MIT Professional Education",
+      "date": "Oct 2026",
+      "file": "cert-mit-applied-ds.jpg",
+      "medallion": "mit.jpg",
+      "featured": true
+    },
+    {
+      "title": "Introduction to Data Science with Python",
+      "issuer": "HarvardX",
+      "date": "Oct 2026",
+      "file": "cert-harvardx-ds-python.jpg",
+      "medallion": "harvardx.jpg",
+      "featured": true
+    },
+    {
+      "title": "Artificial Intelligence (AI)",
+      "issuer": "NTI",
+      "date": "Aug 2026",
+      "file": "cert-nti-ai.jpg",
+      "medallion": "nti.jpg"
+    },
+    {
+      "title": "Introduction to Generative AI",
+      "issuer": "Adobe Learning Manager",
+      "date": "Jan 2026",
+      "file": "cert-adobe-genai.jpg",
+      "medallion": null,
+      "credential": "ALM-COURSE_4058859",
+      "hi_res": true
+    },
+    {
+      "title": "IoT Lab Hands-on Devices",
+      "issuer": "MaharaTech - ITIMooca",
+      "date": "Jan 2026",
+      "file": "cert-maharatech-iot-lab.jpg",
+      "medallion": "maharatech.jpg",
+      "credential": "RC3mRGBCQf",
+      "hi_res": true
+    },
+    {
+      "title": "Critical Thinking in the AI Era",
+      "issuer": "HP LIFE",
+      "date": "Aug 2026",
+      "file": "cert-hp-critical-thinking.jpg",
+      "medallion": "hplife.jpg",
+      "credential": "b6f59eac-ba35-48f4-b618-3a7f276f0492",
+      "hi_res": true
+    },
+    {
+      "title": "Introduction to Artificial Intelligence and Generative AI: Concepts and Practical Applications",
+      "issuer": "Edraak",
+      "date": "Aug 2026",
+      "file": "cert-edraak-ai-genai.jpg",
+      "medallion": "edraak.jpg",
+      "hi_res": true
+    },
+    {
+      "title": "Introduction to Artificial Intelligence",
+      "issuer": "Simplilearn",
+      "date": "Aug 2026",
+      "file": "cert-simplilearn-intro-ai-2.jpg",
+      "medallion": null,
+      "credential": "10659809",
+      "hi_res": true
+    },
+    {
+      "title": "Python Programming Basics",
+      "issuer": "MaharaTech - ITIMooca",
+      "date": "Aug 2026",
+      "file": "cert-maharatech-python-basics.jpg",
+      "medallion": "maharatech.jpg",
+      "credential": "s1C4WrltWH",
+      "hi_res": true
+    },
+    {
+      "title": "Core Java Programming",
+      "issuer": "MaharaTech - ITIMooca",
+      "date": "Aug 2026",
+      "file": "cert-maharatech-core-java.jpg",
+      "medallion": "maharatech.jpg",
+      "credential": "kbab1rt0YW",
+      "hi_res": true
+    },
+    {
+      "title": "Introduction to the Internet of Things - IoT Value Chain",
+      "issuer": "MaharaTech - ITIMooca",
+      "date": "Aug 2026",
+      "file": "cert-maharatech-iot-value.jpg",
+      "medallion": "maharatech.jpg",
+      "credential": "aW9ZjQwVDU",
+      "hi_res": true
+    },
+    {
+      "title": "Java Development SE",
+      "issuer": "MaharaTech - ITIMooca",
+      "date": "Aug 2026",
+      "file": "cert-maharatech-java-se.jpg",
+      "medallion": "maharatech.jpg",
+      "credential": "hcJY13Cr1M",
+      "hi_res": true
+    },
+    {
+      "title": "A Brief History of AI: From Machine Learning to Gen AI to Agentic AI",
+      "issuer": "Student Ambassador Program with IBM SkillsBuild",
+      "date": "Sep 2026",
+      "file": "cert-ibm-history-ai.jpg",
+      "medallion": "ibm-skillsbuild.jpg",
+      "credential": "F4136633C547",
+      "hi_res": true
+    },
+    {
+      "title": "Machine Learning Using Python",
+      "issuer": "Simplilearn",
+      "date": "Aug 2026",
+      "file": "cert-simplilearn-ml-python.jpg",
+      "medallion": null,
+      "credential": "10672204",
+      "hi_res": true
+    },
+    {
+      "title": "Developing Gen-AI Powered and Agentic Applications",
+      "issuer": "Mahara-Tech - ITI",
+      "date": "Aug 2026",
+      "file": "cert-maharatech-genai-agentic.jpg",
+      "medallion": null,
+      "credential": "NBDB7JvVAi",
+      "hi_res": true
+    },
+    {
+      "title": "Introduction to Python Programming",
+      "issuer": "Edraak",
+      "date": "Aug 2026",
+      "file": "cert-edraak-python.jpg",
+      "medallion": "edraak.jpg",
+      "hi_res": true
+    },
+    {
+      "title": "Comprehensive Guide to JavaFX Essentials",
+      "issuer": "MaharaTech - ITIMooca",
+      "date": "Aug 2026",
+      "file": "cert-maharatech-javafx.jpg",
+      "medallion": "maharatech.jpg",
+      "credential": "4sJCIEqMq7",
+      "hi_res": true
+    },
+    {
+      "title": "Machine Learning with Python",
+      "issuer": "Adobe Learning Manager",
+      "date": "Aug 2026",
+      "file": "cert-adobe-ml-python.jpg",
+      "medallion": null,
+      "credential": "ALM-COURSE_4079799",
+      "hi_res": true
+    },
+    {
+      "title": "Data Classification and Summarization Using IBM Granite",
+      "issuer": "IBM",
+      "date": "Aug 2026",
+      "file": "cert-ibm-granite.jpg",
+      "medallion": null,
+      "credential": "ALM-COURSE_4058912",
+      "hi_res": true
+    },
+    {
+      "title": "AI Marketing Mastery: From Zero to Real Results in One Day",
+      "issuer": "Forasah Educational Platform",
+      "date": "Aug 2026",
+      "file": "cert-forasah-marketing.jpg",
+      "medallion": null,
+      "credential": "783947",
+      "hi_res": true
+    },
+    {
+      "title": "Strategic Planning in the Age of AI",
+      "issuer": "HP LIFE",
+      "date": "Aug 2026",
+      "file": "cert-hp-strategic-planning.jpg",
+      "medallion": "hplife.jpg",
+      "credential": "9cd30bdb-33b4-406e-ab5e-f16801440803",
+      "hi_res": true
+    },
+    {
+      "title": "Professional Communication for Career Growth",
+      "issuer": "HP LIFE",
+      "date": "Aug 2026",
+      "file": "cert-hp-communication.jpg",
+      "medallion": "hplife.jpg",
+      "credential": "d6a4d1f4-a28d-4b3a-8d08-91054fe3f061",
+      "hi_res": true
+    },
+    {
+      "title": "Web Development Fundamentals",
+      "issuer": "Student Ambassador Program with IBM SkillsBuild",
+      "date": "Aug 2026",
+      "file": "cert-ibm-web-dev.jpg",
+      "medallion": "ibm-skillsbuild.jpg",
+      "credential": "https://www.credly.com/badges/f85e4102-9209-43e0-a10c-ccd95dead9b3",
+      "hi_res": true
     }
   ]
 }
