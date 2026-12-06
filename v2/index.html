@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Faisal Safwat Saqr — Where Data Becomes Stories</title>
+<meta name="description" content="Mohamed Faisal Safwat Saqr — Python Developer. Data Analysis & Machine Learning. Third-year IT student at Delta Technology University, Egypt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23fff8e7' stroke='%232f6b3a' stroke-width='2'/%3E%3Cpolygon points='24,6 28,24 24,42 20,24' fill='%23e2574c'/%3E%3Cpolygon points='6,24 24,20 42,24 24,28' fill='%233f7fbf'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%232f6b3a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ COMPASS MENU ============ -->
+<nav class="compass-nav" aria-label="Main navigation">
+  <a class="brand" href="#home" aria-label="Mohamed — home">
+    <svg class="compass-rose" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="#fff8e7" stroke="#2f6b3a" stroke-width="2"/>
+      <polygon points="24,6 28,24 24,42 20,24" fill="#e2574c"/>
+      <polygon points="6,24 24,20 42,24 24,28" fill="#3f7fbf"/>
+      <circle cx="24" cy="24" r="4" fill="#2f6b3a"/>
+    </svg>
+    <span class="brand-name">Mohamed<span class="brand-dot">.</span></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuLinks" aria-label="Open menu">☰</button>
+  <ul class="menu-links" id="menuLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#about">About me</a></li>
+    <li><a href="https://mo7am2d-1.github.io/Mohamed_Faisal_CV.pdf" target="_blank" rel="noopener">Resume</a></li>
+    <li><a href="#contact" class="menu-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HERO: AN ANIMATED STORYBOOK SCENE ============ -->
+<header class="hero" id="home">
+  <div class="sky" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+    <div class="bird b1">⌄</div>
+    <div class="bird b2">⌄</div>
+    <div class="bird b3">⌄</div>
+  </div>
+
+  <div class="hero-copy">
+    <p class="chapter-label">Chapter One · A storybook portfolio</p>
+    <h1>WHERE DATA<br>BECOMES <span class="hl">STORIES</span></h1>
+    <p class="hero-name">Mohamed Faisal Safwat Saqr</p>
+    <p class="hero-role">Python Developer &nbsp;|&nbsp; Data Analysis &amp; Machine Learning</p>
+    <p class="hero-intro">I build Python tools and machine learning projects, with hands-on work in data preparation, model comparison, Streamlit interfaces and local AI processing.</p>
+    <div class="hero-badges">
+      <span>🎓 3rd-year IT · Delta Technology University</span>
+      <span>📍 Delengat, Beheira, Egypt</span>
+      <span>🔎 Looking for a first paid role</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#work">Open my work ↓</a>
+      <a class="btn btn-ghost" href="https://mo7am2d-1.github.io/Mohamed_Faisal_CV.pdf" target="_blank" rel="noopener">Read my résumé</a>
+    </div>
+  </div>
+
+  <!-- Hero illustration: original watercolor banner (v2 centerpiece) -->
+  <figure class="hero-art reveal" id="heroArt">
+    <div class="hero-art-frame">
+      <img id="heroArtImg" src="img/hero-illustration.webp" alt="Original watercolor illustration: a young developer with curly hair and glasses working on a laptop showing charts and code, sitting on a grassy hill with an orange cat beside him, rolling green hills, a smiling sun and birds in the sky" width="2736" height="912" fetchpriority="high">
+    </div>
+    <figcaption class="hero-art-caption">An original watercolor illustration — a developer, his laptop, and the hill cat. A drawing, not a photo of Mohamed.</figcaption>
+  </figure>
+
+  <!-- Vinyl player -->
+  <div class="vinyl-box" aria-label="Vinyl player">
+    <button class="vinyl" id="vinylBtn" aria-label="Play a gentle tune" aria-pressed="false">
+      <span class="vinyl-label">PRESS<br>PLAY</span>
+      <span class="vinyl-hole"></span>
+    </button>
+    <p class="vinyl-note" id="vinylNote">A tiny original tune, played live in your browser — no recording, no copyright.</p>
+    <button class="vinyl-stop" id="vinylStop" hidden>■ Stop the tune</button>
+  </div>
+
+  <!-- Hills scene with clickable easter eggs -->
+  <div class="scene" role="group" aria-label="Interactive hillside scene — tap the cat, headphones, book and laptop">
+    <svg class="hills" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,180 C200,90 380,140 600,170 C820,200 1000,110 1200,160 L1200,320 L0,320 Z" fill="#7fb069"/>
+      <path d="M0,230 C240,150 460,210 720,230 C920,245 1080,200 1200,235 L1200,320 L0,320 Z" fill="#588157"/>
+      <path d="M0,280 C300,220 600,270 900,260 C1050,255 1150,270 1200,265 L1200,320 L0,320 Z" fill="#3a5a40"/>
+    </svg>
+    <div class="grass-row" aria-hidden="true">
+      <span class="tuft">🌱</span><span class="flower f1">🌼</span><span class="tuft">🌿</span>
+      <span class="flower f2">🌸</span><span class="tuft">🌱</span><span class="flower f3">🌼</span>
+      <span class="tuft">🌿</span><span class="flower f4">🌷</span><span class="tuft">🌱</span>
+    </div>
+
+    <button class="egg egg-cat" data-bubble="bubble-cat" aria-label="A cat sitting on the hill — tap for a note">
+      <svg viewBox="0 0 120 110" aria-hidden="true">
+        <path d="M20,55 L28,18 L48,38 L72,38 L92,18 L100,55 Q104,95 60,95 Q16,95 20,55 Z" fill="#f4a259"/>
+        <path d="M28,18 L34,34 L22,36 Z" fill="#e07a5f"/><path d="M92,18 L86,34 L98,36 Z" fill="#e07a5f"/>
+        <circle cx="42" cy="58" r="5" fill="#2b2b2b"/><circle cx="78" cy="58" r="5" fill="#2b2b2b"/>
+        <path d="M52,70 Q60,76 68,70" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M100,80 Q118,70 112,52" stroke="#f4a259" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M18,62 L4,58 M18,70 L5,72" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M102,62 L116,58 M102,70 L115,72" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="egg-label">the hill cat</span>
+    </button>
+
+    <button class="egg egg-headphones" data-bubble="bubble-headphones" aria-label="Headphones — tap for a note">
+      <svg viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M20,70 Q20,15 60,15 Q100,15 100,70" stroke="#344e41" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <rect x="10" y="60" width="24" height="34" rx="10" fill="#e2574c"/>
+        <rect x="86" y="60" width="24" height="34" rx="10" fill="#e2574c"/>
+        <rect x="16" y="66" width="12" height="22" rx="6" fill="#ffd166"/>
+        <rect x="92" y="66" width="12" height="22" rx="6" fill="#ffd166"/>
+      </svg>
+      <span class="egg-label">headphones</span>
+    </button>
+
+    <button class="egg egg-book" data-bubble="bubble-book" aria-label="A book of study notes — tap for a note">
+      <svg viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M60,20 Q35,8 12,18 L12,82 Q35,72 60,84 Q85,72 108,82 L108,18 Q85,8 60,20 Z" fill="#f4d35e" stroke="#a67c00" stroke-width="2"/>
+        <path d="M60,20 L60,84" stroke="#a67c00" stroke-width="2"/>
+        <path d="M22,32 Q40,26 52,32 M22,46 Q40,40 52,46 M22,60 Q40,54 52,60" stroke="#7a5c00" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M68,32 Q86,26 98,32 M68,46 Q86,40 98,46 M68,60 Q86,54 98,60" stroke="#7a5c00" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="egg-label">the notes book</span>
+    </button>
+
+    <button class="egg egg-laptop" data-bubble="bubble-laptop" aria-label="A small laptop — tap for a note">
+      <svg viewBox="0 0 130 100" aria-hidden="true">
+        <rect x="25" y="12" width="80" height="56" rx="6" fill="#344e41"/>
+        <rect x="31" y="18" width="68" height="44" rx="3" fill="#a7d8f0"/>
+        <path d="M40,50 L55,40 L66,48 L78,32" stroke="#2f6b3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="82" cy="30" r="5" fill="#e2574c"/>
+        <path d="M15,68 L115,68 L122,84 L8,84 Z" fill="#588157"/>
+      </svg>
+      <span class="egg-label">the little laptop</span>
+    </button>
+
+    <div class="bubble" id="bubble-cat" hidden>“This cat lives on the hill. It has never written a line of code — it just watches the models train.”</div>
+    <div class="bubble" id="bubble-headphones" hidden>“Lectures in, notes out. That is Lecture AI — my desktop app that turns lectures into Arabic study notes.”</div>
+    <div class="bubble" id="bubble-book" hidden>“Every lecture becomes study notes I can actually revise from. Built with Python, faster-whisper and local Ollama models.”</div>
+    <div class="bubble" id="bubble-laptop" hidden>“Click the big laptop below — my work lives inside it. Seven projects, all real, all on GitHub.”</div>
+  </div>
+</header>
+
+<!-- ============ SELECTED WORKS ============ -->
+<main>
+<section class="works" id="work">
+  <p class="chapter-label">Chapter Two · Selected works</p>
+  <h2>The laptop opens.<br>The work comes out.</h2>
+  <p class="section-intro">Tap the laptop to open it. Every project below is real work from my GitHub — code you can read, and live demos where they exist.</p>
+
+  <div class="laptop reveal" id="laptop">
+    <button class="laptop-lid" id="laptopLid" aria-expanded="false" aria-controls="laptopScreen">
+      <span class="lid-screen-mini">💻</span>
+      <span class="lid-text">Tap to open the laptop</span>
+      <span class="lid-hint">7 projects inside</span>
+    </button>
+    <div class="laptop-base" aria-hidden="true"></div>
+    <div class="laptop-screen" id="laptopScreen" hidden>
+      <div class="screen-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="screen-title">mohamed@portfolio: ~/work</span></div>
+      <p class="screen-line">$ ls ~/work <span class="cursor">▌</span></p>
+      <p class="screen-line dim">Lecture-AI · AI-Decision-Prediction-System · Kashef · multi-model-qa · messy-sales-cleaner · Cereon · marfalk-site / AI Workforce</p>
+    </div>
+  </div>
+
+  <div class="filters reveal" role="group" aria-label="Filter projects">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="ml">ML</button>
+    <button class="chip" data-filter="web">Web apps</button>
+    <button class="chip" data-filter="data">Data tools</button>
+    <button class="chip" data-filter="demo">Demos</button>
+  </div>
+
+  <div class="cards reveal" id="cards">
+
+    <article class="card" data-cat="data">
+      <figure class="card-shot">
+        <img src="img/project-lecture-ai.jpg" alt="Real screenshot of the Lecture AI app running: a lecture summary with key points" loading="lazy">
+        <img class="shot-second" src="img/project-lecture-ai-questions.jpg" alt="Real screenshot of the Lecture AI app running: questions generated from a lecture" loading="lazy">
+        <figcaption>📷 Real screenshots — the app running</figcaption>
+      </figure>
+      <h3>Lecture AI</h3>
+      <p>Desktop app that turns lectures (PDF / Word / audio / video) into Arabic study notes — text extraction, faster-whisper transcription, chunked summaries with local Ollama models, Markdown + HTML output.</p>
+      <p class="tech">Python · Tkinter · faster-whisper · Ollama</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/Lecture-AI" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="ml">
+      <figure class="card-shot">
+        <img src="img/project-churn.png" alt="Real screenshot of the churn prediction evaluation: confusion matrix of the trained model" loading="lazy">
+        <figcaption>📷 Real screenshot — the model evaluated</figcaption>
+      </figure>
+      <h3>AI Decision &amp; Prediction System</h3>
+      <p>Customer churn prediction: feature engineering, held-out test split, four models compared with five-fold cross-validation, scikit-learn pipeline, Streamlit interface and evaluation reports.</p>
+      <p class="tech">Python · scikit-learn · Streamlit</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/AI-Decision-Prediction-System" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="data">
+      <figure class="card-shot">
+        <img class="shot-tall" src="img/project-kashef.png" alt="Real screenshot of the Kashef app running: a bank statement converted to a reviewed transaction table with totals and charts" loading="lazy">
+        <figcaption>📷 Real screenshot — the app running (demo data)</figcaption>
+      </figure>
+      <h3>Kashef (كاشف)</h3>
+      <p>Bank statement PDF → clean Excel / CSV, Arabic-first and fully offline. Upload a PDF, review and edit transactions, auto-categorization, totals validation, charts, download Excel + CSV.</p>
+      <p class="tech">Python · Streamlit · pdfplumber · pandas</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/bank-statement-to-excel" target="_blank" rel="noopener">Code ↗</a>
+        <a href="https://ekpktnudiwyhxjvjbcqhta.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="web">
+      <figure class="card-shot">
+        <img src="img/project-multimodel.png" alt="Real screenshot of the Multi-model AI Q&A app running: a question answered with sources and confidence" loading="lazy">
+        <figcaption>📷 Real screenshot — the app running</figcaption>
+      </figure>
+      <h3>Multi-model AI Q&amp;A</h3>
+      <p>Five specialist models (sports, medicine, science, history, geography) research in parallel, then a judge model outputs one verified answer with sources and confidence.</p>
+      <p class="tech">Python · LangChain / LangGraph · Gemini · Streamlit · Wikipedia</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/multi-model-qa" target="_blank" rel="noopener">Code ↗</a>
+        <a href="https://j8wyengvqsuvrf52fcpngn.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="web">
+      <figure class="card-shot">
+        <img class="shot-tall" src="img/project-ai-workforce.png" alt="Real screenshot of the MARFALK AI Workforce page live on the web" loading="lazy">
+        <figcaption>📷 Real screenshot — the live page</figcaption>
+      </figure>
+      <h3>AI Workforce — MARFALK</h3>
+      <p>AI employees for companies: sales, support and follow-up / billing. The live product page on the MARFALK studio site — pricing, plans and how a 14-day free pilot works.</p>
+      <p class="tech">MARFALK studio · HTML / CSS · live page</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1/marfalk-site" target="_blank" rel="noopener">Code ↗</a>
+        <a href="https://mo7am2d-1.github.io/marfalk-site/ai-workforce.html" target="_blank" rel="noopener">Live page ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="data">
+      <span class="card-emoji" aria-hidden="true">🧹</span>
+      <h3>Messy Sales Data Cleaner</h3>
+      <p>Turns a messy sales export into analysis-ready CSV + a report of what changed. Real results: duplicates 203→200 rows, city spellings 9→5, dates from 3 formats to YYYY-MM-DD, amounts to numeric EGP, 49 invalid emails flagged (rows kept). Demo with synthetic data.</p>
+      <p class="tech">Python · pandas</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1" target="_blank" rel="noopener">GitHub profile ↗</a>
+      </div>
+      <p class="card-note">Code link: GitHub profile — no public repo for this one yet.</p>
+    </article>
+
+    <article class="card" data-cat="web">
+      <span class="card-emoji" aria-hidden="true">📚</span>
+      <h3>Cereon</h3>
+      <p>Arabic web app for studying from lectures: add lecture files (PDF / PowerPoint / Word / images), pick lectures, ask questions in chat; answers rely on the selected lectures and say so when information is not clear. Local trial version.</p>
+      <p class="tech">Web app · Arabic interface</p>
+      <div class="card-links">
+        <a href="https://github.com/Mo7am2d-1" target="_blank" rel="noopener">GitHub profile ↗</a>
+      </div>
+      <p class="card-note">Code link: GitHub profile — no public repo for this one yet.</p>
+    </article>
+
+    <!-- MARFALK demos -->
+    <article class="card demo-card" data-cat="demo">
+      <span class="demo-tag">DEMO · invented data, not client work</span>
+      <span class="card-emoji" aria-hidden="true">💬</span>
+      <h3>Hadir — support assistant</h3>
+      <p>MARFALK demo: a customer support assistant. Sample data only.</p>
+      <p class="tech">MARFALK studio demo</p>
+      <div class="card-links"><a href="https://mo7am2d-1.github.io/marfalk-site/" target="_blank" rel="noopener">Studio site ↗</a></div>
+    </article>
+
+    <article class="card demo-card" data-cat="demo">
+      <span class="demo-tag">DEMO · invented data, not client work</span>
+      <span class="card-emoji" aria-hidden="true">☕</span>
+      <h3>Qahwa Corner</h3>
+      <p>MARFALK demo: landing page + ordering for a coffee corner. Sample data only.</p>
+      <p class="tech">MARFALK studio demo</p>
+      <div class="card-links"><a href="https://mo7am2d-1.github.io/marfalk-site/" target="_blank" rel="noopener">Studio site ↗</a></div>
+    </article>
+
+    <article class="card demo-card" data-cat="demo">
+      <span class="demo-tag">DEMO · invented data, not client work</span>
+      <span class="card-emoji" aria-hidden="true">📦</span>
+      <h3>Delta Packaging</h3>
+      <p>MARFALK demo: multi-page website for a packaging business. Sample data only.</p>
+      <p class="tech">MARFALK studio demo</p>
+      <div class="card-links"><a href="https://mo7am2d-1.github.io/marfalk-site/" target="_blank" rel="noopener">Studio site ↗</a></div>
+    </article>
+
+    <article class="card demo-card" data-cat="demo">
+      <span class="demo-tag">DEMO · invented data, not client work</span>
+      <span class="card-emoji" aria-hidden="true">🛵</span>
+      <h3>Tayyar</h3>
+      <p>MARFALK demo: delivery quote app. Sample data only.</p>
+      <p class="tech">MARFALK studio demo</p>
+      <div class="card-links"><a href="https://mo7am2d-1.github.io/marfalk-site/" target="_blank" rel="noopener">Studio site ↗</a></div>
+    </article>
+
+    <article class="card demo-card" data-cat="demo">
+      <span class="demo-tag">DEMO · invented data, not client work</span>
+      <span class="card-emoji" aria-hidden="true">🧽</span>
+      <h3>Daqqa — data cleaning studio</h3>
+      <p>MARFALK demo: a data cleaning studio. Sample data only.</p>
+      <p class="tech">MARFALK studio demo</p>
+      <div class="card-links"><a href="https://mo7am2d-1.github.io/marfalk-site/" target="_blank" rel="noopener">Studio site ↗</a></div>
+    </article>
+
+    <article class="card demo-card" data-cat="demo">
+      <span class="demo-tag">DEMO · invented data, not client work</span>
+      <span class="card-emoji" aria-hidden="true">✅</span>
+      <h3>Tasks service + API console</h3>
+      <p>MARFALK demo: a tasks service with an API console. Sample data only.</p>
+      <p class="tech">MARFALK studio demo</p>
+      <div class="card-links"><a href="https://mo7am2d-1.github.io/marfalk-site/" target="_blank" rel="noopener">Studio site ↗</a></div>
+    </article>
+
+    <article class="card demo-card" data-cat="demo">
+      <span class="demo-tag">DEMO · invented data, not client work</span>
+      <span class="card-emoji" aria-hidden="true">🍽️</span>
+      <h3>Diffa</h3>
+      <p>MARFALK demo: direct ordering + dashboard. Sample data only.</p>
+      <p class="tech">MARFALK studio demo</p>
+      <div class="card-links"><a href="https://mo7am2d-1.github.io/marfalk-site/" target="_blank" rel="noopener">Studio site ↗</a></div>
+    </article>
+  </div>
+
+  <h3 class="more-title reveal">And more from the shelf</h3>
+  <ul class="more-list">
+    <li><a href="https://github.com/Mo7am2d-1/AI-Game-Agent" target="_blank" rel="noopener">AI Game Agent</a> — 2D grid survival game, Deep Q-Learning</li>
+    <li><a href="https://github.com/Mo7am2d-1/Customer-Intelligence-Decision-Platform" target="_blank" rel="noopener">Customer Intelligence Decision Platform</a> — team project, churn prediction + Streamlit dashboard (my part: data cleaning, model preparation, web app)</li>
+    <li><a href="https://github.com/Mo7am2d-1/Repository-name-CS50-AI-Training-Pack" target="_blank" rel="noopener">CS50 AI Training Pack</a> — 10 original AI training projects</li>
+    <li><a href="https://github.com/Mo7am2d-1/telco-churn-prediction" target="_blank" rel="noopener">Telco Customer Churn Prediction</a> — 7,043 customers, best ROC AUC 0.838</li>
+    <li><a href="https://github.com/Mo7am2d-1/NTI-ML-Course-Notebooks" target="_blank" rel="noopener">NTI ML Course Notebooks</a></li>
+    <li><a href="https://github.com/Mo7am2d-1/iris-flower-classification" target="_blank" rel="noopener">Iris</a> · <a href="https://github.com/Mo7am2d-1/mall-customer-segmentation" target="_blank" rel="noopener">Mall Segmentation</a> · <a href="https://github.com/Mo7am2d-1/california-housing-prices" target="_blank" rel="noopener">California Housing (R² 0.805)</a> · <a href="https://github.com/Mo7am2d-1/sms-spam-detector" target="_blank" rel="noopener">SMS Spam (~0.98 accuracy)</a> · <a href="https://github.com/Mo7am2d-1/movie-recommender" target="_blank" rel="noopener">Movie Recommender</a> · <a href="https://github.com/Mo7am2d-1/airline-passengers-forecast" target="_blank" rel="noopener">Airline Forecast</a></li>
+  </ul>
+</section>
+
+<!-- ============ CERTIFICATES ============ -->
+<section class="certificates" id="certificates">
+  <p class="chapter-label">Chapter Three · Certificates &amp; training</p>
+  <h2>Stamps in the passport.</h2>
+  <p class="section-intro">Ten certificates from my LinkedIn profile — every issuer and date exactly as issued. Plus the extra training that did not come with a certificate.</p>
+
+  <div class="cert-grid reveal">
+    <article class="cert-card">
+      <span class="cert-seal" aria-hidden="true">🌍</span>
+      <h3>OurPlanet.Rocks Hackathon</h3>
+      <p class="cert-issuer">Participant</p>
+      <p class="cert-date">Aug 2026</p>
+    </article>
+    <article class="cert-card">
+      <span class="cert-seal" aria-hidden="true">🎓</span>
+      <h3>UniPrep Program</h3>
+      <p class="cert-issuer">UniPrep Academy</p>
+      <p class="cert-date">May 2026</p>
+    </article>
+    <article class="cert-card">
+      <span class="cert-seal" aria-hidden="true">🔍</span>
+      <h3>Testing AI Tools That Detect Fake Video News on TikTok and YouTube</h3>
+      <p class="cert-issuer">UniPrep Academy</p>
+      <p class="cert-date">May 2026</p>
+    </article>
+    <article class="cert-card">
+      <span class="cert-seal" aria-hidden="true">🤖</span>
+      <h3>Machine Learning Summer Training</h3>
+      <p class="cert-issuer">NTI</p>
+      <p class="cert-date">Sep 2026</p>
+    </article>
+    <article class="cert-card">
+      <span class="cert-seal" aria-hidden="true">🐍</span>
+      <h3>Problem Solving in Python</h3>
+      <p class="cert-issuer">CodeChef</p>
+      <p class="cert-date">Apr 2026</p>
+      <p class="cert-cred">Credential: de2793d</p>
+    </article>
+    <article class="cert-card">
+      <span class="cert-seal" aria-hidden="true">🏥</span>
+      <h3>Global Health Leadership Conference Case Study Competition (Participation)</h3>
+      <p class="cert-issuer">Harvard College VISION Global Health Society</p>
+      <p class="cert-date">Jan 2026</p>
+    </article>
+    <article class="cert-card">
+      <span class="cert-seal" aria-hidden="true">💻</span>
+      <h3>DEPI Microsoft ML Engineer</h3>
+      <p class="cert-issuer">DEPI</p>
+      <p class="cert-date">Jul 2026</p>
+    </article>
+    <article class="cert-card">
+      <span class="cert-seal" aria-hidden="true">🧩</span>
+      <h3>CS50x Puzzle Day 2026 (Participation)</h3>
+      <p class="cert-issuer">Harvard University</p>
+      <p class="cert-date">Jan 2026</p>
+    </article>
+    <article class="cert-card">
+      <span class="cert-seal" aria-hidden="true">🎤</span>
+      <h3>Training of Trainers</h3>
+      <p class="cert-issuer">Oxford Training Academy</p>
+      <p class="cert-date">Aug 2026</p>
+    </article>
+    <article class="cert-card">
+      <span class="cert-seal" aria-hidden="true">📋</span>
+      <h3>Project Management Professional</h3>
+      <p class="cert-issuer">Oxford Training Academy</p>
+      <p class="cert-date">Oct 2026</p>
+    </article>
+  </div>
+
+  <div class="more-training reveal">
+    <h3>More training</h3>
+    <ul>
+      <li>NTI AI — 80 hours <span>(Jul–Aug 2026)</span></li>
+      <li>IBM Granite</li>
+      <li>Simplilearn — Machine Learning</li>
+      <li>HP LIFE — Strategic Planning</li>
+      <li>Forasah — AI Marketing Mastery</li>
+    </ul>
+  </div>
+
+  <p class="honesty-box reveal"><strong>Honest note — read this first:</strong> Oxford Training Academy is a training provider, <strong>not</strong> Oxford University. The Harvard items are participation certificates, not courses or degrees. The Oxford “Project Management Professional” is <strong>not</strong> the PMI PMP.</p>
+</section>
+
+<!-- ============ ABOUT ME: FLIPBOOK ============ -->
+<section class="about" id="about">
+  <p class="chapter-label">Chapter Four · About me</p>
+  <h2>A notebook, not a résumé.</h2>
+  <p class="section-intro">Five short spreads. Click the corner — or the arrows — to turn the page.</p>
+
+  <div class="flipbook-wrap reveal">
+    <div class="flipbook" id="flipbook" aria-label="About me flipbook">
+      <div class="page" data-page="0">
+        <p class="page-no">Page 1 · Who is Mohamed</p>
+        <h3>Hi, I'm Mohamed.</h3>
+        <p>Third-year Information Technology student at Delta Technology University (DTU), Technological College of Industry and Energy, 2024–2028. My degree is taught in English.</p>
+        <p>I'm from Delengat, Beheira, Egypt. My English is B1 — and improving every day.</p>
+        <p>I'm looking for a first paid role in junior analytics, Python development or applied ML support.</p>
+      </div>
+      <div class="page" data-page="1" hidden>
+        <p class="page-no">Page 2 · Things I love</p>
+        <h3>Things I love</h3>
+        <ul>
+          <li>Building tools people can actually use — not demos that sit on a shelf.</li>
+          <li>Data and machine learning: cleaning messy data, comparing models, seeing the numbers move.</li>
+          <li>Leading my university student family — Team Leader, Batch Leader and Media Department Leader.</li>
+          <li>Learning by building: every project here started as a problem I wanted solved.</li>
+        </ul>
+      </div>
+      <div class="page" data-page="2" hidden>
+        <p class="page-no">Page 3 · My journey</p>
+        <h3>The road so far</h3>
+        <ul class="timeline">
+          <li><strong>2024</strong> — Started IT at Delta Technology University.</li>
+          <li><strong>2024–2026</strong> — University leadership: Team Leader, Batch Leader, Media Department Leader of the University Student Family.</li>
+          <li><strong>Jul 2026</strong> — DEPI Microsoft ML Engineer training.</li>
+          <li><strong>Sep 2026</strong> — NTI Machine Learning Summer Training (120 hours).</li>
+          <li><strong>2026</strong> — First real tools: Lecture AI and the churn prediction system.</li>
+          <li><strong>Dec 2026</strong> — Kashef and Multi-model AI Q&amp;A go live.</li>
+          <li><strong>Next</strong> — A first paid role — then work abroad.</li>
+        </ul>
+      </div>
+      <div class="page" data-page="3" hidden>
+        <p class="page-no">Page 4 · My toolbox</p>
+        <h3>What I work with</h3>
+        <p class="tool-groups"><strong>Languages:</strong> Python, C, C++, Java, HTML</p>
+        <p class="tool-groups"><strong>Libraries:</strong> pandas, NumPy, scikit-learn</p>
+        <p class="tool-groups"><strong>Tools:</strong> Streamlit, Tkinter, GitHub, faster-whisper, Ollama</p>
+        <p class="tool-groups"><strong>Skills:</strong> data cleaning, exploratory analysis, classification, cross-validation, model evaluation, document text extraction</p>
+        <p class="page-no" style="margin-top:1rem">Now — Dec 2026: I just built an e-invoice validator for small accounting offices (13 clean / 9 rejected out of 22 sample invoices). Not published yet — coming soon.</p>
+      </div>
+      <div class="page" data-page="4" hidden>
+        <p class="page-no">Page 5 · To be continued</p>
+        <h3>To be continued…</h3>
+        <p>This notebook is still being written. The next pages are: a first paid job, real users for the tools I build, and work abroad.</p>
+        <p>If you have a project, a role, or just an idea — the last page of this book is yours to write with me.</p>
+        <p><a class="btn btn-primary" href="#contact">Let's talk ↓</a></p>
+      </div>
+      <button class="page-corner" id="pageCorner" aria-label="Turn the page">➤</button>
+    </div>
+    <div class="flip-controls">
+      <button id="prevPage" aria-label="Previous page">← Back</button>
+      <span id="pageIndicator" aria-live="polite">Page 1 of 5</span>
+      <button id="nextPage" aria-label="Next page">Next →</button>
+    </div>
+  </div>
+
+  <div class="certs-pointer reveal">
+    <h3>Certificates &amp; training</h3>
+    <p>All ten certificates have their own chapter now — <a href="#certificates">see Chapter Three: Certificates &amp; training ↑</a>, with every issuer and date exactly as issued.</p>
+  </div>
+</section>
+
+<!-- ============ CLOSING / CONTACT ============ -->
+<section class="closing" id="contact">
+  <div class="closing-sky" aria-hidden="true">
+    <div class="cloud c5"></div><div class="cloud c6"></div>
+    <div class="closing-sun">☀</div>
+  </div>
+  <p class="chapter-label">Final chapter · The sky is just the first page</p>
+  <h2>THE SKY IS JUST<br>THE FIRST PAGE.</h2>
+  <p class="closing-text">Every story needs a next chapter. If you have a role, a project, or a problem that data could solve — write to me. I answer every message myself.</p>
+  <div class="contact-buttons">
+    <a class="btn btn-primary" href="mailto:kfammh87@gmail.com">✉ Email me</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/mohamed-faisal-safwat-saqr-81abb342b" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn btn-ghost" href="https://github.com/Mo7am2d-1" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+  <p class="contact-detail">kfammh87@gmail.com &nbsp;·&nbsp; +20 115 512 1864 &nbsp;·&nbsp; Delengat, Beheira, Egypt</p>
+  <p class="contact-detail"><a href="https://mo7am2d-1.github.io/Mohamed_Faisal_CV.pdf" target="_blank" rel="noopener">Download my résumé (PDF)</a> &nbsp;·&nbsp; <a href="https://mo7am2d-1.github.io/marfalk-site/" target="_blank" rel="noopener">MARFALK studio site</a></p>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year">2026</span> Mohamed Faisal Safwat Saqr — a storybook portfolio, drawn with code. Hero illustration is an original watercolor made for this page; the rest of the artwork is original SVG &amp; CSS; no photos, no copied assets.</p>
+  <p class="footer-note">Preview only — v2, not published.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
